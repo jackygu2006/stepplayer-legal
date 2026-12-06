@@ -206,6 +206,12 @@ We will handle requests as soon as required by applicable law.
 | app_links | Receive `stepplayer://` deep links | No |
 | shared_preferences | Remember onboarding shown | No (local) |
 
+## Online、Online version
+
+This policy is also available online:
+
+https://jackygu2006.github.io/stepplayer-legal/privacy-policy.en.html
+
 ---
 
 *This policy is provided in multiple languages. If there is any conflict, the Simplified Chinese version prevails.*
