@@ -137,12 +137,6 @@ header {{ display:flex; align-items:center; gap:12px; margin-bottom:28px; }}
 }}
 .brand {{ font-weight:800;font-size:18px;line-height:1.2; }}
 .brand small {{ display:block;font-weight:400;font-size:12px;color:var(--muted); }}
-nav {{ display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px; }}
-nav a {{
-  font-size:12.5px;padding:6px 12px;border-radius:999px;text-decoration:none;
-  color:var(--muted);border:1px solid var(--line);background:var(--card);
-}}
-nav a.active {{ background:var(--brand);border-color:var(--brand);color:#fff; }}
 main {{
   background:var(--card);border:1px solid var(--line);border-radius:18px;
   padding:28px 24px;
@@ -184,7 +178,6 @@ footer {{ margin-top:26px;text-align:center;font-size:12px;color:var(--muted); }
     <div class="logo">≡</div>
     <div class="brand">Step Player<small>{subtitle}</small></div>
   </header>
-  <nav>{nav}</nav>
   <main>
 {body}
   </main>
@@ -194,20 +187,6 @@ footer {{ margin-top:26px;text-align:center;font-size:12px;color:var(--muted); }
 </html>
 '''
 
-def build_nav(active_doc, active_suffix, active_label):
-    items = []
-    docs = [
-        ('privacy-policy', 'Privacy', {'': '中文', '.zh-Hant': '繁體', '.en': 'EN', '.ja': '日本語'}),
-        ('terms', 'Terms', {'': '中文', '.zh-Hant': '繁體', '.en': 'EN', '.ja': '日本語'}),
-    ]
-    for doc, _label, suffixes in docs:
-        for suffix, name in suffixes.items():
-            href = f'{doc}{suffix}.html'
-            active = (doc == active_doc and suffix == active_suffix)
-            cls = ' class="active"' if active else ''
-            items.append(f'<a href="{href}"{cls}>{name}</a>')
-    return ''.join(items)
-
 for doc, meta in [('privacy-policy', LANGS), ('terms', TERMS)]:
     for suffix, (title, lang) in meta.items():
         md_path = pathlib.Path(f'{doc}{suffix}.md')
@@ -216,8 +195,7 @@ for doc, meta in [('privacy-policy', LANGS), ('terms', TERMS)]:
         body = convert(md_path.read_text())
         subtitle = 'Privacy Policy' if doc == 'privacy-policy' else 'Terms of Use'
         out = TEMPLATE.format(
-            lang=lang, title=title, subtitle=subtitle,
-            nav=build_nav(doc, suffix, title), body=body,
+            lang=lang, title=title, subtitle=subtitle, body=body,
         )
         pathlib.Path(f'{doc}{suffix}.html').write_text(out)
         print('wrote', f'{doc}{suffix}.html')
