@@ -41,7 +41,8 @@ h2::before {
   background:var(--brand);border-radius:2px;
 }
 h3 { font-size:15.5px;margin:20px 0 8px; }
-p,li { font-size:14.5px; }
+p,li { font-size:14.5px; overflow-wrap:anywhere; }
+em { color:var(--muted);font-style:italic; }
 ul { padding-left:22px; }
 li { margin:5px 0; }
 a { color:var(--brand); }
@@ -141,11 +142,11 @@ footer { margin-top:26px;text-align:center;font-size:12px;color:var(--muted); }
 <hr>
 <h2>13. Appendix: third-party components</h2>
 <div class="table-wrap"><table><thead><tr><th>Component</th><th>Purpose</th><th>Collects personal data</th></tr></thead><tbody><tr><td>YouTube IFrame Player API</td><td>Video playback</td><td>Processed by Google under its policies</td></tr><tr><td>YouTube oEmbed API</td><td>Public title and author</td><td>No (sends only the video link)</td></tr><tr><td>Drift / SQLite</td><td>Local storage</td><td>No (fully local)</td></tr><tr><td>flutter_secure_storage</td><td>Reserved (unused in v1)</td><td>No</td></tr><tr><td>share_plus</td><td>Export and share files</td><td>No (handled by the system share sheet)</td></tr><tr><td>url_launcher</td><td>Open external links</td><td>No</td></tr><tr><td>app_links</td><td>Receive <code>stepplayer://</code> deep links</td><td>No</td></tr><tr><td>shared_preferences</td><td>Remember onboarding shown</td><td>No (local)</td></tr></tbody></table></div>
-<h2>Online、Online version</h2>
-<p>This policy is also available online:</p>
-<p>https://jackygu2006.github.io/stepplayer-legal/privacy-policy.en.html</p>
 <hr>
-<p>*This policy is provided in multiple languages. If there is any conflict, the Simplified Chinese version prevails.*</p>
+<h2>14. Online version</h2>
+<p>This policy is also available online:</p>
+<p><a href="https://jackygu2006.github.io/stepplayer-legal/privacy-policy.en.html" target="_blank" rel="noopener">https://jackygu2006.github.io/stepplayer-legal/privacy-policy.en.html</a></p>
+<p><em>This policy is provided in multiple languages. In case of any conflict or ambiguity between versions, the English version prevails.</em></p>
   </main>
   <footer>© 2026 Jacky Gu · support@stepplayer.app</footer>
 </div>

@@ -208,12 +208,13 @@ v1.0 不申請相機、麥克風、定位、通訊錄、照片、通知等任何
 | app_links | 接收 `stepplayer://` 深層連結 | 否 |
 | shared_preferences | 記錄引導頁是否已顯示 | 否（本機） |
 
-## 十三、線上版本
+
+---
+
+## 十四、線上版本
 
 本政策也有線上版本，可在瀏覽器中檢視或分享：
 
 https://jackygu2006.github.io/stepplayer-legal/privacy-policy.zh-Hant.html
 
----
-
-*本政策以多種語言提供。如發生歧義，以簡體中文版本為準。*
+*本政策提供多種語言版本。如各版本之間存在歧義，以英文版本為準。*

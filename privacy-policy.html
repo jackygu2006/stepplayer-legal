@@ -41,7 +41,8 @@ h2::before {
   background:var(--brand);border-radius:2px;
 }
 h3 { font-size:15.5px;margin:20px 0 8px; }
-p,li { font-size:14.5px; }
+p,li { font-size:14.5px; overflow-wrap:anywhere; }
+em { color:var(--muted);font-style:italic; }
 ul { padding-left:22px; }
 li { margin:5px 0; }
 a { color:var(--brand); }
@@ -143,11 +144,11 @@ footer { margin-top:26px;text-align:center;font-size:12px;color:var(--muted); }
 <hr>
 <h2>十三、附录：本应用使用的第三方组件</h2>
 <div class="table-wrap"><table><thead><tr><th>组件</th><th>用途</th><th>是否收集个人数据</th></tr></thead><tbody><tr><td>YouTube IFrame Player API</td><td>视频播放</td><td>由 Google 按其政策处理</td></tr><tr><td>YouTube oEmbed API</td><td>获取公开视频标题与作者</td><td>否（仅发送视频链接）</td></tr><tr><td>Drift / SQLite</td><td>本地数据存储</td><td>否（纯本地）</td></tr><tr><td>flutter_secure_storage</td><td>预留（v1 未使用）</td><td>否</td></tr><tr><td>share_plus</td><td>导出与分享文件</td><td>否（由系统分享面板处理）</td></tr><tr><td>url_launcher</td><td>打开外部链接</td><td>否</td></tr><tr><td>app_links</td><td>接收 <code>stepplayer://</code> 深链</td><td>否</td></tr><tr><td>shared_preferences</td><td>记录引导页是否已展示</td><td>否（本地）</td></tr></tbody></table></div>
-<h2>十三、在线版本</h2>
-<p>本政策也有在线版本，可在浏览器中查看或分享：</p>
-<p>https://jackygu2006.github.io/stepplayer-legal/privacy-policy.html</p>
 <hr>
-<p>*本政策以中文撰写。如提供其他语言译本，以中文版本为准。*</p>
+<h2>十四、在线版本</h2>
+<p>本政策也有在线版本，可在浏览器中查看或分享：</p>
+<p><a href="https://jackygu2006.github.io/stepplayer-legal/privacy-policy.html" target="_blank" rel="noopener">https://jackygu2006.github.io/stepplayer-legal/privacy-policy.html</a></p>
+<p><em>本政策提供多个语言版本。如各版本之间存在歧义，以英文版本为准。</em></p>
   </main>
   <footer>© 2026 Jacky Gu · support@stepplayer.app</footer>
 </div>

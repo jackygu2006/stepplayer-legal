@@ -15,11 +15,35 @@ TERMS = {
 }
 
 def inline(t):
+    # Extract markdown links first so their URLs are not autolinked twice.
+    placeholders = {}
+
+    def stash_link(m):
+        key = f'\x00L{len(placeholders)}\x00'
+        placeholders[key] = (
+            f'<a href="{html.escape(m.group(2))}" target="_blank" '
+            f'rel="noopener">{html.escape(m.group(1))}</a>'
+        )
+        return key
+
+    t = re.sub(r'\[(.+?)\]\((.+?)\)', stash_link, t)
     t = html.escape(t)
+
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    # single asterisk / underscore italics
+    t = re.sub(r'(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])',
+               r'<em>\1</em>', t)
     t = re.sub(r'`(.+?)`', r'<code>\1</code>', t)
-    t = re.sub(r'\[(.+?)\]\((.+?)\)',
-               r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+
+    # Autolink bare URLs that are not already inside an href.
+    t = re.sub(
+        r'(?<!["\'>])(https?://[^\s<]+)',
+        r'<a href="\1" target="_blank" rel="noopener">\1</a>',
+        t,
+    )
+
+    for key, html_link in placeholders.items():
+        t = t.replace(html.escape(key), html_link)
     return t
 
 def convert(md):
@@ -150,7 +174,8 @@ h2::before {{
   background:var(--brand);border-radius:2px;
 }}
 h3 {{ font-size:15.5px;margin:20px 0 8px; }}
-p,li {{ font-size:14.5px; }}
+p,li {{ font-size:14.5px; overflow-wrap:anywhere; }}
+em {{ color:var(--muted);font-style:italic; }}
 ul {{ padding-left:22px; }}
 li {{ margin:5px 0; }}
 a {{ color:var(--brand); }}
